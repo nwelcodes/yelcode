@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Monthsary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div id="heartLayer" class="heart-layer" aria-hidden="true"></div>
+
+  <main id="lockScreen" class="lock-screen">
+    <section class="lock-card glass reveal">
+      <div class="lock-orbit" aria-hidden="true">
+        <span class="lock-heart">♥</span>
+      </div>
+      <p class="eyebrow">For your eyes only</p>
+      <h1>A Special Place For You</h1>
+      <p class="soft-text">Enter our special date to unlock a little world made from memories, promises, and love.</p>
+      <div class="pin-display" id="pinDisplay" aria-label="Passcode dots">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="keypad" id="keypad" aria-label="Passcode keypad"></div>
+      <div class="lock-actions">
+        <button class="ghost-button" id="clearPin" type="button">Clear</button>
+        <button class="primary-button" id="unlockBtn" type="button">Unlock</button>
+      </div>
+      <p id="lockMsg" class="lock-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div id="site" class="site" hidden>
+    <nav class="top-nav glass" aria-label="Monthsary categories">
+      <button class="active" type="button" data-category="home">Home</button>
+      <button type="button" data-category="counter">Time</button>
+      <button type="button" data-category="memories">Gallery</button>
+      <button type="button" data-category="story">Story</button>
+      <button type="button" data-category="journey">Map</button>
+      <button type="button" data-category="movie">Movie</button>
+      <button type="button" data-category="capsule">Capsule</button>
+      <button type="button" data-category="calendar">Calendar</button>
+      <button type="button" data-category="surprises">Surprises</button>
+      <button type="button" data-category="letter">Letter</button>
+      <button type="button" data-category="quiz">Quiz</button>
+      <button type="button" data-category="extras">Extras</button>
+      <button type="button" data-category="finale">Finale</button>
+      <button id="secretNav" type="button" data-category="secret" hidden>Secret</button>
+    </nav>
+
+    <header id="home" class="hero-section category-panel active" data-panel="home">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Welcome, My Love</p>
+        <p id="timeGreeting" class="time-greeting">Good morning, love</p>
+        <h1>Happy 1 year and 4 months Monthsary <span>♥</span></h1>
+        <p>A special place created only for you. Every memory, every smile, every moment is here.</p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-category="memories">Open Memories</button>
+          <button class="ghost-button" type="button" data-category="letter">Read Letter</button>
+        </div>
+      </div>
+      <div class="hero-photo glass reveal">
+        <img src="photos/657830142_1927453527976433_6116789325535316541_n.jpg" alt="A favorite memory together">
+        <div>
+          <strong>Today feels softer because of you.</strong>
+          <span>Every page here is a little thank-you.</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="counter" class="section counter-section category-panel" data-panel="counter">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Time Together</p>
+        <h2>❤️ Since February 20, 2025</h2>
+      </div>
+      <div id="counterGrid" class="counter-grid reveal"></div>
+    </section>
+
+    <section id="memories" class="section gallery-section category-panel" data-panel="memories">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Memory Album</p>
+        <h2>Little Pieces Of Us</h2>
+      </div>
+      <div class="gallery-shell reveal">
+        <button class="icon-button" id="prevMemory" type="button" aria-label="Previous memory">‹</button>
+        <div id="galleryTrack" class="gallery-track"></div>
+        <button class="icon-button" id="nextMemory" type="button" aria-label="Next memory">›</button>
+      </div>
+      <div class="gallery-album reveal">
+        <div class="album-heading">
+          <div>
+            <p class="eyebrow">Our Full Album</p>
+            <h3>Every photo from the memory folder</h3>
+          </div>
+          <p class="section-intro">Tap any picture to see it larger in the lightbox.</p>
+        </div>
+        <div id="galleryAlbum" class="photo-collage"></div>
+      </div>
+    </section>
+
+    <section id="story" class="section timeline-section category-panel" data-panel="story">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Our Story</p>
+        <h2>Milestones That Still Make Me Smile</h2>
+      </div>
+      <div id="timeline" class="timeline reveal"></div>
+    </section>
+
+    <section id="journey" class="section journey-section category-panel" data-panel="journey">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Our Love Journey Map</p>
+        <h2>Places My Heart Remembers</h2>
+      </div>
+      <div class="journey-map reveal" id="journeyMap" aria-label="Clickable love journey map"></div>
+    </section>
+
+    <section id="movie" class="section movie-section category-panel" data-panel="movie">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Movie Of Us</p>
+        <h2>The Moments I Never Want To Forget</h2>
+      </div>
+      <div class="movie-layout reveal">
+        <article class="movie-player-card glass">
+          <video id="memoryVideo" controls poster="photos/682681398_982399914476358_8825731804548946080_n.jpg">
+            <source src="vidoes/585b581a-74aa-4453-b617-ed127bc83196.mp4" type="video/mp4">
+          </video>
+          <h3 id="videoTitle">Favorite Clip</h3>
+          <p id="videoCaption">A little scene from us, waiting for your own video.</p>
+        </article>
+        <aside class="video-gallery" id="videoGallery" aria-label="Video memories"></aside>
+      </div>
+      <div class="slideshow-strip glass reveal">
+        <button class="ghost-button" id="slideshowToggle" type="button">Start Slideshow With Music</button>
+        <p id="slideshowCaption">Tap to turn our photos into a tiny movie.</p>
+      </div>
+    </section>
+
+    <section id="capsule" class="section capsule-section category-panel" data-panel="capsule">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Memory Capsule</p>
+        <h2>Open On Our Next Monthsary</h2>
+      </div>
+      <div class="capsule-vault glass reveal" id="capsuleVault">
+        <div class="capsule-lock">♥</div>
+        <p id="capsuleCountdown" class="feature-message">Counting down to our next monthsary.</p>
+        <div id="capsuleContent" class="capsule-content" hidden>
+          <article>
+            <strong>Future Message</strong>
+            <p>I hope the next version of us is even softer, stronger, and happier.</p>
+          </article>
+          <article>
+            <strong>Future Goal</strong>
+            <p>Plan one date, take one photo, and make one memory we will keep.</p>
+          </article>
+          <article>
+            <strong>Hidden Note</strong>
+            <p>No matter what changes, being loved by you is still my favorite thing.</p>
+          </article>
+        </div>
+        <div style="margin-top: 14px; color: var(--muted); font-weight: 800;">
+          Tip: This unlocks automatically on our next Monthsary.
+        </div>
+      </div>
+    </section>
+
+
+    <section id="calendar" class="section calendar-section category-panel" data-panel="calendar">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Relationship Calendar</p>
+        <h2>Dates That Became Us</h2>
+      </div>
+      <div class="calendar-shell glass reveal">
+        <div id="relationshipCalendar" class="relationship-calendar"></div>
+        <div class="calendar-memory">
+          <p class="eyebrow">Selected Memory</p>
+          <h3 id="calendarTitle">Choose a marked day</h3>
+          <p id="calendarText">Click a heart date to open its memory.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="surprises" class="section split-section category-panel" data-panel="surprises">
+      <div class="gift-zone glass reveal">
+        <p class="eyebrow">Surprise Boxes</p>
+        <h2>Open A Gift</h2>
+        <div id="surpriseArea" class="surprise-area">
+          <div id="surpriseCard" class="surprise-card">
+            <button id="openSurpriseBtn" class="primary-button surprise-cta" type="button">🎁 Open Surprise</button>
+            <div id="surpriseEnvelope" class="surprise-envelope" hidden>
+              <div class="env-flap"></div>
+              <div class="env-letter">
+                <h3>💌 Opening Letter...</h3>
+                <div id="envelopeMessage" class="envelope-message" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="surpriseReveal" class="surprise-reveal" hidden>
+              <div id="loveMessage" class="love-message"></div>
+              <div id="memoryStage" class="memory-stage" hidden>
+                <h4>Our Favorite Memories ❤️</h4>
+                <div class="slideshow">
+                  <button id="prevSlide" class="icon-button">‹</button>
+                  <div id="slideTrack" class="slide-track"></div>
+                  <button id="nextSlide" class="icon-button">›</button>
+                </div>
+              </div>
+              <div id="finalSurprise" class="final-surprise" hidden>
+                <h2>❤️ HAPPY MONTHSARY ❤️</h2>
+                <p>Thank you for every memory, every laugh, every moment, and every day we've shared together.</p>
+                <strong>February 20, 2025 → Forever ❤️</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="giftGrid" class="gift-grid"></div>
+        <p id="giftReveal" class="gift-reveal">Choose a box and unwrap a little surprise.</p>
+      </div>
+      <div id="loveNotes" class="reasons-zone reveal" hidden>
+        <p class="eyebrow">Love Notes</p>
+        <h2>Sweet Messages For You</h2>
+        <p class="section-intro">Tap a note to reveal a special message.</p>
+        <div id="noteCards" class="note-cards"></div>
+      </div>
+    </section>
+
+    <section id="letter" class="section letter-section category-panel" data-panel="letter">
+      <div class="envelope reveal" id="envelope">
+        <div class="flap"></div>
+        <div class="paper">
+          <p class="eyebrow">Love Letter</p>
+          <h2>For You</h2>
+          <p id="typedLetter" class="typed-letter"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section quiz-section category-panel" data-panel="quiz">
+      <div class="quiz-card glass reveal">
+        <p class="eyebrow">Couple Quiz</p>
+        <h2>How Well Do We Know Us?</h2>
+        <div id="quizBox"></div>
+        <p id="quizResult" class="quiz-result"></p>
+      </div>
+    </section>
+
+    <section id="extras" class="section extras-section category-panel" data-panel="extras">
+      <article class="glass reveal feature-wide">
+        <p class="eyebrow">Open When</p>
+        <h3>Letters</h3>
+        <div class="letter-list"></div>
+      </article>
+      <article class="bouquet glass reveal feature-wide" aria-label="Interactive flower bouquet">
+        <p class="eyebrow">Interactive Bouquet</p>
+        <h3>Choose Your Favorite Flower</h3>
+        <div id="flowerChoices" class="flower-choices"></div>
+        <div class="bouquet-stage">
+          <div id="bouquetWrap" class="bouquet-wrap" aria-live="polite"></div>
+          <p id="flowerMessage" class="feature-message">Pick a flower and I will wrap it with a sweet note.</p>
+        </div>
+      </article>
+      <article class="glass reveal feature-wide">
+        <p class="eyebrow">Love Coupons</p>
+        <h3>Redeem Anytime</h3>
+        <div id="couponGrid" class="coupon-grid"></div>
+        <p id="couponMessage" class="feature-message">Choose one coupon when your heart wants a treat.</p>
+      </article>
+      <article class="glass reveal feature-wide">
+        <p class="eyebrow">Achievements</p>
+        <h3>Relationship Awards</h3>
+        <div id="achievementGrid" class="achievement-grid"></div>
+        <p id="achievementMessage" class="feature-message">Tap a badge to unlock a memory sparkle.</p>
+      </article>
+      <article class="glass reveal feature-wide">
+        <p class="eyebrow">Future Plans</p>
+        <h3>Bucket List</h3>
+        <div class="bucket-progress" aria-label="Bucket list progress">
+          <span id="bucketProgressBar"></span>
+        </div>
+        <p id="bucketProgressText" class="feature-message">0% of our future dreams checked.</p>
+        <div id="bucketList" class="bucket-list"></div>
+      </article>
+    </section>
+    <section id="finale" class="finale-section category-panel" data-panel="finale">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="finale-content reveal">
+        <p class="eyebrow">Final Surprise</p>
+        <h2>Happy Monthsary, My Love ♥</h2>
+        <p>Thank you for being part of my life.</p>
+        <strong>No matter how many months pass, I will always choose you.</strong>
+      </div>
+    </section>
+
+    <section id="secret" class="section secret-section category-panel" data-panel="secret" hidden>
+      <div class="glass reveal secret-vault">
+        <p class="eyebrow">Secret Page</p>
+        <h2>You Found The Hidden Heart</h2>
+        <p class="typed-letter">My love, this hidden corner is only for you. I keep choosing you in the loud days, the quiet days, and every little forever between them.</p>
+        <div class="secret-gallery">
+          <img src="photos/682398065_2014647155752394_349023893721567888_n.jpg" alt="A sweet memory together">
+          <img src="photos/711005162_2473343809774952_5060485328529040204_n.jpg" alt="A favorite photo memory">
+        </div>
+        <p class="secret-video">Special surprise message: you are my favorite answered prayer.</p>
+      </div>
+    </section>
+
+    <button id="hiddenHeart" class="hidden-heart" type="button" aria-label="Hidden heart secret">♥</button>
+
+    <aside class="music-player glass" aria-label="Music player">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=240&q=80" alt="Album cover">
+      <div>
+        <strong id="songTitle">Our Song</strong>
+        <span>Soft romantic playlist</span>
+      </div>
+      <button id="musicToggle" class="music-play-button" type="button" aria-label="Play music">Play Music</button>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume">
+    </aside>
+  </div>
+
+  <dialog id="lightbox" class="lightbox">
+    <button id="closeLightbox" class="icon-button" type="button" aria-label="Close image">×</button>
+    <img id="lightboxImg" alt="">
+    <div>
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxMeta"></p>
+      <p id="lightboxMemory"></p>
+    </div>
+  </dialog>
+
+  <dialog id="letterModal" class="letter-modal">
+    <div class="letter-modal-content">
+      <button id="closeLetterModal" class="modal-close" type="button" aria-label="Close letter">×</button>
+      <div class="letter-modal-header">
+        <span id="letterEmoji" class="letter-emoji">💌</span>
+      </div>
+      <div class="letter-modal-body">
+        <h2 id="letterTitle">Letter</h2>
+        <p id="letterMessage">Loading your message...</p>
+      </div>
+      <div class="letter-modal-footer">
+        <button id="nextLetterBtn" class="ghost-button" type="button">Read Another Letter</button>
+      </div>
+      <div class="floating-hearts" aria-hidden="true"></div>
+    </div>
+  </dialog>
+
+  <audio id="bgMusic" loop preload="none">
+  <source src="Ed Sheeran - Photograph (Lyrics).mp3" type="audio/mpeg">
+</audio>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

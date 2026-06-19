@@ -1,0 +1,151 @@
+{
+  "settings": {
+    "title": "❤️ How Well Do You Know Us? ❤️",
+    "subtitle": "Let's see how much you remember about our journey together.",
+    "questionsPerSession": 15,
+    "passingPercent": 0,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "includeSecretByDefault": false
+  },
+  "categories": [
+    { "id": "all", "label": "All Questions" }
+  ],
+  "rewards": [
+    {
+      "id": "monthsary-love-message",
+      "minScorePercent": 0,
+      "message": "Special love message unlocked: You are my favorite part of every day.",
+      "unlockSecretPage": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-001",
+      "category": "relationship",
+      "prompt": "What was your first impression of me?",
+      "options": [
+        "Looks",
+        "Attitude",
+        "None",
+        "Everything"
+      ],
+      "answer": "Everything",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-002",
+      "category": "memories",
+      "prompt": "What is your favorite memory of us together?",
+      "options": ["First Conversation", "First Date", "Every Moment Together", "Special Celebrations"],
+      "answer": "Every Moment Together",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-003",
+      "category": "relationship",
+      "prompt": "What made you fall in love with me?",
+      "options": ["Personality", "Kindness", "The Way You Treat Me", "All of the Above"],
+      "answer": "All of the Above",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-004",
+      "category": "relationship",
+      "prompt": "What is one thing you admire most about me?",
+      "options": ["Determination", "Loyalty", "Kindness", "Sense of Humor"],
+      "answer": "Kindness",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-005",
+      "category": "memories",
+      "prompt": "What is your favorite thing we do together?",
+      "options": ["Talking", "Going Out", "Watching Movies or Playing Games", "Everything"],
+      "answer": "Everything",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-006",
+      "category": "relationship",
+      "prompt": "What lesson has our relationship taught you?",
+      "options": ["Trust", "Patience", "Understanding", "All of the Above"],
+      "answer": "All of the Above",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-007",
+      "category": "future",
+      "prompt": "What would be your dream date with me?",
+      "options": ["Beach Date", "Road Trip", "Fancy Dinner", "Anywhere Together"],
+      "answer": "Anywhere Together",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-008",
+      "category": "future",
+      "prompt": "What do you want us to achieve together?",
+      "options": ["Travel Together", "Reach Goals Together", "Build a Happy Future", "All of the Above"],
+      "answer": "All of the Above",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-009",
+      "category": "memories",
+      "prompt": "What always reminds you of me?",
+      "options": ["Songs", "Photos", "Places We've Been", "Everything"],
+      "answer": "Everything",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-010",
+      "category": "relationship",
+      "prompt": "How would you describe our relationship?",
+      "options": ["Loving, Strong, Genuine", "Fun, Caring, Sweet", "Beautiful, Trusting, Special", "Meaningful, Lasting, Precious"],
+      "answer": "Meaningful, Lasting, Precious",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-011",
+      "category": "relationship",
+      "prompt": "What is your favorite thing about my smile?",
+      "options": ["It's Cute", "It Brightens My Day", "It Makes Me Happy", "All of the Above"],
+      "answer": "All of the Above",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-012",
+      "category": "memories",
+      "prompt": "Which moment would you relive forever?",
+      "options": ["First Chat", "First Call", "First Date", "Every Moment With You"],
+      "answer": "Every Moment With You",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-013",
+      "category": "relationship",
+      "prompt": "What makes our relationship special?",
+      "options": ["Trust", "Communication", "Understanding", "Everything We Share"],
+      "answer": "Everything We Share",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-014",
+      "category": "future",
+      "prompt": "What are you most excited for in our future?",
+      "options": ["Travel Together", "More Memories", "Achieving Goals Together", "Growing Old Together"],
+      "answer": "Growing Old Together",
+      "anyAnswer": true
+    },
+    {
+      "id": "q-015",
+      "category": "relationship",
+      "prompt": "If you could describe me in one word, what would it be?",
+      "options": ["Amazing", "Precious", "Beautiful", "Irreplaceable \u2764\ufe0f"],
+      "answer": "Irreplaceable \u2764\ufe0f",
+      "anyAnswer": true,
+      "reward": "Monthsary Love Message",
+      "unlockSecretPage": true
+    }
+  ]
+}

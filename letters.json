@@ -1,0 +1,64 @@
+{
+  "letters": [
+    {
+      "id": "smile",
+      "emoji": "😊",
+      "title": "You Need a Smile",
+      "message": "Hey love, smile for me. Your smile is one of my favorite things in this world. ❤️"
+    },
+    {
+      "id": "comfort",
+      "emoji": "🤗",
+      "title": "You Need a Little Comfort",
+      "message": "Whatever you're going through, remember that I'm always here for you. You're never alone. ❤️"
+    },
+    {
+      "id": "missme",
+      "emoji": "🥺",
+      "title": "You Miss Me",
+      "message": "If you miss me, just know that I miss you too. You're always in my thoughts. ❤️"
+    },
+    {
+      "id": "tired",
+      "emoji": "😴",
+      "title": "You Feel Tired",
+      "message": "You've done enough today. Take a rest, breathe, and don't forget how proud I am of you. ❤️"
+    },
+    {
+      "id": "hug",
+      "emoji": "🫂",
+      "title": "You Need a Hug",
+      "message": "Come here, love. 🤗 If I were there, I'd give you the biggest hug and never let you feel alone. ❤️"
+    },
+    {
+      "id": "sleep",
+      "emoji": "🌙",
+      "title": "You Can't Sleep",
+      "message": "Close your eyes and think of us. Tomorrow can wait. Right now, you deserve rest. ❤️"
+    },
+    {
+      "id": "love",
+      "emoji": "💕",
+      "title": "You Need Love",
+      "message": "Just a reminder: I love you, I appreciate you, and I'll always choose you. ❤️"
+    },
+    {
+      "id": "motivation",
+      "emoji": "💪",
+      "title": "You Need Motivation",
+      "message": "Keep going, love. You've overcome so much already, and I know you can do it again. ❤️"
+    },
+    {
+      "id": "sad",
+      "emoji": "😢",
+      "title": "You're Feeling Sad",
+      "message": "It's okay to have bad days. Remember that brighter days are coming, and I'll always be here for you. ❤️"
+    },
+    {
+      "id": "reassurance",
+      "emoji": "🌟",
+      "title": "You Need Reassurance",
+      "message": "You are loved, valued, appreciated, and more important than you realize. ❤️"
+    }
+  ]
+}

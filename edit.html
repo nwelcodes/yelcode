@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthsary Content Editor</title>
+  <style>
+    :root {
+      --rose: #d95c7c;
+      --deep: #8f244a;
+      --gold: #d7a45a;
+      --cream: #fff8f2;
+      --ink: #381c2d;
+      --line: rgba(143, 36, 74, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      background: linear-gradient(135deg, #fff8f2, #ffd6e5 48%, #c9b7ff);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 18px clamp(16px, 4vw, 42px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 248, 252, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    h1, h2, h3 { margin: 0; }
+
+    h1 {
+      color: var(--deep);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    main {
+      width: min(1180px, calc(100% - 28px));
+      margin: 24px auto 60px;
+      display: grid;
+      gap: 18px;
+    }
+
+    section, .panel {
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      border-radius: 18px;
+      padding: 20px;
+      background: rgba(255, 248, 252, 0.72);
+      box-shadow: 0 20px 54px rgba(78, 20, 48, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--deep);
+      font-weight: 800;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--ink);
+      font: inherit;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+      font-family: Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      color: #fff;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--deep), var(--rose), var(--gold));
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tabs button {
+      color: var(--deep);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .tabs button.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--deep), var(--rose));
+    }
+
+    .editor-panel { display: none; }
+    .editor-panel.active { display: block; }
+
+    .hint {
+      color: #7a5263;
+      line-height: 1.6;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .item button {
+      padding: 8px 12px;
+      color: var(--deep);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Monthsary Content Editor</h1>
+    <p class="hint">Edit content visually, then download the updated files and place them in the website folders.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Main Settings</h2>
+      <div class="grid">
+        <label>Girlfriend Name <input id="girlfriendName"></label>
+        <label>Your Name <input id="yourName"></label>
+        <label>Monthsary Date <input id="monthsaryDate" type="date"></label>
+        <label>Passcode <input id="passcode" maxlength="8"></label>
+        <label>Hero Title <input id="relationshipTitle"></label>
+        <label>Hero Image URL <input id="heroImage"></label>
+      </div>
+      <label style="margin-top:14px;">Hero Subtitle <textarea id="heroSubtitle"></textarea></label>
+      <label style="margin-top:14px;">Love Letter <textarea id="loveLetter"></textarea></label>
+      <div class="actions">
+        <button id="downloadConfig" type="button">Download config.js</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="tabs" id="tabs"></div>
+    </section>
+
+    <section id="jsonEditor" class="editor-panel active">
+      <h2 id="jsonTitle">memories.json</h2>
+      <p class="hint" id="jsonHint"></p>
+      <textarea id="jsonText"></textarea>
+      <div class="actions">
+        <button id="formatJson" type="button">Format JSON</button>
+        <button id="downloadJson" type="button">Download File</button>
+      </div>
+    </section>
+
+    <section id="photoPanel" class="editor-panel">
+      <h2>Photo Manifest Helper</h2>
+      <p class="hint">Choose image files you placed in `/photos`. This creates entries for `photos/photos.json`.</p>
+      <input id="photoFiles" type="file" accept="image/*" multiple>
+      <div id="photoList" class="list"></div>
+      <div class="actions">
+        <button id="downloadPhotos" type="button">Download photos.json</button>
+      </div>
+    </section>
+
+    <section id="musicPanel" class="editor-panel">
+      <h2>Music Playlist Helper</h2>
+      <p class="hint">Choose MP3 files you placed in `/music`. This creates entries for `music/playlist.json`.</p>
+      <input id="musicFiles" type="file" accept="audio/mpeg" multiple>
+      <div id="musicList" class="list"></div>
+      <div class="actions">
+        <button id="downloadMusic" type="button">Download playlist.json</button>
+      </div>
+    </section>
+
+    <section id="letterPanel" class="editor-panel">
+      <h2>Letters</h2>
+      <div class="grid">
+        <label>happy.txt <textarea data-letter="happy.txt"></textarea></label>
+        <label>sad.txt <textarea data-letter="sad.txt"></textarea></label>
+        <label>missme.txt <textarea data-letter="missme.txt"></textarea></label>
+        <label>motivation.txt <textarea data-letter="motivation.txt"></textarea></label>
+        <label>hug.txt <textarea data-letter="hug.txt"></textarea></label>
+      </div>
+      <div class="actions">
+        <button id="downloadLetters" type="button">Download Letters</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    const editableFiles = {
+      "memories.json": {
+        path: "memories.json",
+        hint: "Each memory needs title, date, description, and image. Optional: where."
+      },
+      "gifts.json": {
+        path: "gifts.json",
+        hint: "Each gift can have message, image, and video."
+      },
+      "achievements.json": {
+        path: "achievements.json",
+        hint: "Each achievement uses name, description, icon, and unlockDate."
+      },
+      "bucketlist.json": {
+        path: "bucketlist.json",
+        hint: "A simple list of future plans."
+      },
+      "messages.json": {
+        path: "messages.json",
+        hint: "A simple list of random sweet popup messages."
+      },
+      "quiz.json": {
+        path: "quiz.json",
+        hint: "Dynamic quiz data. Add unlimited questions with category, prompt, options, answer, reward, secret, and unlockSecretPage fields."
+      },
+      "theme.json": {
+        path: "theme.json",
+        hint: "Edit colors and visual style settings."
+      }
+    };
+
+    const state = {
+      activeFile: "memories.json",
+      photos: [],
+      music: []
+    };
+
+    const config = window.MONTHSARY_CONFIG || {};
+    const tabs = document.getElementById("tabs");
+
+    Object.keys(editableFiles).forEach((name) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.addEventListener("click", () => openJsonFile(name));
+      tabs.appendChild(button);
+    });
+
+    ["Photos", "Music", "Letters"].forEach((name) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.addEventListener("click", () => openSpecialPanel(name));
+      tabs.appendChild(button);
+    });
+
+    hydrateConfig();
+    openJsonFile("memories.json");
+    loadLetters();
+
+    document.getElementById("formatJson").addEventListener("click", () => {
+      const area = document.getElementById("jsonText");
+      area.value = JSON.stringify(JSON.parse(area.value), null, 2);
+    });
+
+    document.getElementById("downloadJson").addEventListener("click", () => {
+      download(state.activeFile, document.getElementById("jsonText").value);
+    });
+
+    document.getElementById("downloadConfig").addEventListener("click", () => {
+      const next = {
+        ...config,
+        girlfriendName: value("girlfriendName"),
+        yourName: value("yourName"),
+        monthsaryDate: `${value("monthsaryDate")}T00:00:00`,
+        passcode: value("passcode"),
+        relationshipTitle: value("relationshipTitle"),
+        heroSubtitle: value("heroSubtitle"),
+        loveLetter: value("loveLetter"),
+        backgroundImages: {
+          ...(config.backgroundImages || {}),
+          hero: value("heroImage")
+        }
+      };
+      download("config.js", `window.MONTHSARY_CONFIG = ${JSON.stringify(next, null, 2)};\n`);
+    });
+
+    document.getElementById("photoFiles").addEventListener("change", (event) => {
+      state.photos = [...event.target.files].map((file) => ({
+        title: file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),
+        file: `photos/${file.name}`,
+        caption: "A memory from our album."
+      }));
+      renderList("photoList", state.photos, "file");
+    });
+
+    document.getElementById("musicFiles").addEventListener("change", (event) => {
+      state.music = [...event.target.files].map((file) => ({
+        title: file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),
+        artist: "Our playlist",
+        file: `music/${file.name}`,
+        cover: config.backgroundImages?.musicCover || ""
+      }));
+      renderList("musicList", state.music, "file");
+    });
+
+    document.getElementById("downloadPhotos").addEventListener("click", () => {
+      download("photos.json", JSON.stringify(state.photos, null, 2));
+    });
+
+    document.getElementById("downloadMusic").addEventListener("click", () => {
+      download("playlist.json", JSON.stringify(state.music, null, 2));
+    });
+
+    document.getElementById("downloadLetters").addEventListener("click", () => {
+      document.querySelectorAll("[data-letter]").forEach((area) => {
+        download(area.dataset.letter, area.value);
+      });
+    });
+
+    async function openJsonFile(name) {
+      state.activeFile = name;
+      activatePanel("jsonEditor", name);
+      document.getElementById("jsonTitle").textContent = name;
+      document.getElementById("jsonHint").textContent = editableFiles[name].hint;
+      const data = await fetchText(editableFiles[name].path);
+      document.getElementById("jsonText").value = data || "[]";
+    }
+
+    function openSpecialPanel(name) {
+      activatePanel(`${name.toLowerCase()}Panel`, name);
+    }
+
+    function activatePanel(panelId, tabName) {
+      document.querySelectorAll(".editor-panel").forEach((panel) => panel.classList.toggle("active", panel.id === panelId));
+      document.querySelectorAll(".tabs button").forEach((button) => button.classList.toggle("active", button.textContent === tabName));
+    }
+
+    function hydrateConfig() {
+      setValue("girlfriendName", config.girlfriendName || "");
+      setValue("yourName", config.yourName || "");
+      setValue("monthsaryDate", (config.monthsaryDate || "").slice(0, 10));
+      setValue("passcode", config.passcode || "");
+      setValue("relationshipTitle", config.relationshipTitle || "");
+      setValue("heroSubtitle", config.heroSubtitle || "");
+      setValue("loveLetter", config.loveLetter || "");
+      setValue("heroImage", config.backgroundImages?.hero || "");
+    }
+
+    async function loadLetters() {
+      const files = {
+        "happy.txt": "letters/happy.txt",
+        "sad.txt": "letters/sad.txt",
+        "missme.txt": "letters/missme.txt",
+        "motivation.txt": "letters/motivation.txt",
+        "hug.txt": "letters/hug.txt"
+      };
+      await Promise.all(Object.entries(files).map(async ([name, path]) => {
+        const area = document.querySelector(`[data-letter="${name}"]`);
+        if (area) area.value = await fetchText(path);
+      }));
+    }
+
+    async function fetchText(path) {
+      try {
+        const response = await fetch(path, { cache: "no-store" });
+        if (!response.ok) throw new Error(path);
+        return response.text();
+      } catch {
+        return "";
+      }
+    }
+
+    function renderList(targetId, items, key) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = "";
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "item";
+        row.innerHTML = `<strong>${item.title}</strong><span>${item[key]}</span>`;
+        target.appendChild(row);
+      });
+    }
+
+    function download(filename, content) {
+      const blob = new Blob([content], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function value(id) {
+      return document.getElementById(id).value;
+    }
+
+    function setValue(id, next) {
+      document.getElementById(id).value = next;
+    }
+  </script>
+</body>
+</html>

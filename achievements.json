@@ -1,0 +1,38 @@
+[
+  {
+    "name": "First Chat",
+    "description": "The first spark that started our favorite story.",
+    "icon": "💬",
+    "unlockDate": "2025-05-25"
+  },
+  {
+    "name": "First Date",
+    "description": "A day I still keep replaying softly.",
+    "icon": "💕",
+    "unlockDate": "2025-06-01"
+  },
+  {
+    "name": "First Selfie",
+    "description": "Proof that we look best when we are together.",
+    "icon": "📸",
+    "unlockDate": "2025-06-01"
+  },
+  {
+    "name": "First Monthsary",
+    "description": "Our first little celebration of choosing each other.",
+    "icon": "🎉",
+    "unlockDate": "2025-06-25"
+  },
+  {
+    "name": "100 Days Together",
+    "description": "One hundred days of tiny miracles and us.",
+    "icon": "🏆",
+    "unlockDate": "2025-09-02"
+  },
+  {
+    "name": "Favorite Memory Award",
+    "description": "Awarded to every moment where you smiled at me.",
+    "icon": "⭐",
+    "unlockDate": "2025-05-25"
+  }
+]

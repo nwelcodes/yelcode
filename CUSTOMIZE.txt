@@ -1,0 +1,49 @@
+MONTHSARY WEBSITE EDITING GUIDE
+
+Best way to open the website:
+1. Double-click start-site.bat.
+2. Open http://localhost:8000 in your browser.
+
+Important:
+Browsers cannot safely scan folders when you open index.html directly.
+Use start-site.bat so the website can load JSON, text letters, photos, and music.
+
+Main files to edit:
+- config.js
+  Names, passcode, monthsary date, hero text, love letter, quiz, flowers, coupons.
+
+- theme.json
+  Main colors and style settings.
+
+- memories.json
+  Gallery and timeline memories.
+
+- gifts.json
+  Surprise gift messages, images, and videos.
+
+- achievements.json
+  Relationship badges and unlock dates.
+
+- bucketlist.json
+  Future plans checklist.
+
+- messages.json
+  Random sweet popup messages.
+
+- letters/
+  Edit happy.txt, sad.txt, missme.txt, motivation.txt, and hug.txt with Notepad.
+
+Photos:
+1. Drop JPG, PNG, GIF, or WEBP files into photos/.
+2. Run update-content.bat.
+3. Refresh the website.
+
+Music:
+1. Drop MP3 files into music/.
+2. Run update-content.bat.
+3. Refresh the website.
+
+Visual editor:
+Open http://localhost:8000/edit.html.
+It can edit content visually and download updated files.
+Place downloaded files back into the correct folder.
